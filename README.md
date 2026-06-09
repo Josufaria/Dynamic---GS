@@ -107,7 +107,7 @@ Dynamic---GS/
 | Busca Binária implementada              | ✅     |
 | Recursividade aplicada                  | ✅     |
 | Código encapsulado em funções (`def`)   | ✅     |
-| Repositório no GitHub com commits       | ✅     |
+
 
 ---
 
