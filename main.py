@@ -55,6 +55,51 @@ def processar_telemetrias(dados):
     print("\n[Processamento da Fila Concluído]")
     return processados
 
+def busca_binaria_recursiva(lista_detritos, id_alvo, inicio, fim):
+    """
+    Realiza uma busca binária utilizando recursividade para encontrar
+    um detrito pelo seu ID.
+    (Presume-se que a lista esteja ordenada por ID)
+    """
+    if inicio > fim:
+        return None
+        
+    meio = (inicio + fim) // 2
+    detrito_meio = lista_detritos[meio]
+    
+    if detrito_meio['id'] == id_alvo:
+        return detrito_meio
+    elif detrito_meio['id'] > id_alvo:
+        # Busca na metade inferior
+        return busca_binaria_recursiva(lista_detritos, id_alvo, inicio, meio - 1)
+    else:
+        # Busca na metade superior
+        return busca_binaria_recursiva(lista_detritos, id_alvo, meio + 1, fim)
+
+def buscar_detrito_interface(detritos):
+    """
+    Interface simples para realizar a busca no terminal.
+    """
+    print("\n--- Busca de Detritos ---")
+    try:
+        id_busca = int(input("Digite o ID do detrito para buscar (ou 0 para sair): "))
+        if id_busca == 0:
+            return False
+            
+        resultado = busca_binaria_recursiva(detritos, id_busca, 0, len(detritos) - 1)
+        if resultado:
+            print(f"\n[ENCONTRADO] Detrito: {resultado['nome']}")
+            print(f"  Tipo: {resultado['tipo']}")
+            print(f"  Altitude: {resultado['altitude_km']} km")
+            print(f"  Risco de Colisão: {resultado['risco_colisao']}")
+        else:
+            print(f"\n[ERRO] Nenhum detrito encontrado com o ID {id_busca}.")
+            
+    except ValueError:
+        print("\n[ERRO] Por favor, digite um número inteiro válido.")
+        
+    return True
+
 def main():
     print("--- Space Debris Tracker Iniciado ---")
     
@@ -67,6 +112,11 @@ def main():
     
     # Passo 2: Processar via Fila
     detritos_processados = processar_telemetrias(detritos)
+    
+    # Passo 3: Buscar detritos (Busca Binária Recursiva)
+    continuar = True
+    while continuar:
+        continuar = buscar_detrito_interface(detritos)
 
 if __name__ == "__main__":
     main()
