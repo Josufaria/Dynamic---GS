@@ -1,25 +1,118 @@
-# Global Solution - Indústria Espacial: Space Debris Tracker
+# 🛰️ Space Debris Tracker — Monitoramento de Detritos Espaciais
 
-**Disciplina:** Dynamic Programming
+**Global Solution | Dynamic Programming (2ESPY)**  
 **Professor:** Paulo Viníccius Vieira
-
-### Integrantes da Equipe
-- Josué Faria da Silva - RM 563819
-- Sofia Bomeny - RM 563270
-- Vitor Bugallo - RM 562208
 
 ---
 
-## O Problema (Ecossistema Espacial)
-A economia espacial está em rápida expansão, com o lançamento contínuo de satélites para monitoramento climático, comunicações, agronegócio, entre outros. Porém, o espaço orbital da Terra está cada vez mais congestionado. Os **Detritos Espaciais** (pedaços de foguetes, satélites desativados e fragmentos de colisões) representam um risco crítico e constante para novas missões e para a Estação Espacial Internacional (ISS).
+## 👥 Integrantes da Equipe
 
-## A Solução Proposta
-Este projeto desenvolve um **Sistema de Monitoramento de Detritos Espaciais (Space Debris Tracker)**. O sistema é capaz de:
-1. **Carregar Dados:** Ler uma base de dados JSON (`dados.json`) simulando as telemetrias de radares de monitoramento espacial. Cada registro representa um detrito detectado.
-2. **Processar em Fila (Queue):** Garantir que os dados de telemetria mais antigos (detectados primeiro) sejam os primeiros a serem processados e analisados pelo nosso sistema (First-In, First-Out - FIFO), simulando a triagem de riscos de colisão.
-3. **Busca Rápida por ID (Binary Search):** Em caso de um alerta iminente emitido pela agência espacial sobre um determinado detrito, o sistema utiliza a Busca Binária (com Recursividade) para encontrar rapidamente e com eficiência os dados do objeto suspeito na base ordenada.
+| Nome                   | RM      |
+|------------------------|---------|
+| Josué Faria da Silva   | 563819  |
+| Sofia Bomeny           | 563270  |
+| Vitor Bugallo          | 562208  |
 
-## Como a Lógica foi Implementada
-- **Estrutura de Fila (Queue):** Utilizamos uma lista em Python com o método `pop(0)` para gerenciar os alertas contínuos de detritos.
-- **Busca Binária Recursiva:** Dividimos o problema ao meio repetidas vezes até encontrar o ID desejado de forma muito mais rápida que uma busca linear, demonstrando alta eficiência computacional. O método chama a si mesmo (`recursividade`) ajustando os índices de início e fim.
-- **Modularização:** Toda a lógica foi devidamente separada em métodos, como `carregar_dados`, `adicionar_a_fila`, `processar_fila` e `busca_binaria_recursiva`, facilitando a manutenção e a legibilidade do código.
+---
+
+## 🌌 O Problema — Ecossistema Espacial
+
+Com o avanço da economia espacial e o lançamento massivo de satélites (Starlink, OneWeb, etc.), o espaço orbital da Terra está cada vez mais congestionado. Existem hoje mais de **27.000 detritos espaciais rastreados** em órbita — pedaços de foguetes, satélites desativados e fragmentos de colisões. Esses objetos viajam a mais de 28.000 km/h e representam um risco crítico para novas missões e para a Estação Espacial Internacional (ISS).
+
+Este projeto desenvolve um **Sistema de Monitoramento de Detritos Espaciais** que simula o recebimento e processamento de telemetrias de radar, alertando para objetos de alto risco e permitindo consulta rápida por identificador.
+
+---
+
+## 🧠 Lógica de Resolução
+
+### 1. Carregamento de Dados (`dados.json`)
+Os dados são lidos a partir de um arquivo JSON externo com **32 registros** de detritos reais ou baseados em objetos rastreados. Cada registro contém:
+- `id`: Identificador único (inteiro, ordenado crescentemente)
+- `nome`: Nome do detrito ou satélite
+- `tipo`: Satélite inativo, Fragmento ou Corpo de foguete
+- `risco_colisao`: Baixo, Médio ou Alto
+- `altitude_km`: Altitude orbital em quilômetros
+
+### 2. Estrutura de Dados: Fila (Queue) — FIFO
+Os dados lidos do arquivo são **enfileirados** numa estrutura `FilaDetritos`, que implementa o padrão **FIFO (First-In, First-Out)** — o primeiro detrito detectado é o primeiro a ser analisado. Isso simula como um radar de monitoramento real operaria: processando alertas em ordem cronológica de detecção.
+
+```
+Radar detecta → Enfileira → Desenfileira → Analisa risco → Exibe alerta
+```
+
+### 3. Busca Binária com Recursividade
+Quando há um alerta específico sobre um detrito (ex: da NASA ou ESA), o sistema utiliza **Busca Binária Recursiva** para localizá-lo na base de dados de forma eficiente.
+
+- A lista já está ordenada por `id`, pré-requisito para a busca binária.
+- A função `busca_binaria_recursiva(lista, id_alvo, inicio, fim)` divide o problema ao meio a cada chamada recursiva.
+- Complexidade: **O(log n)** — muito mais rápido que uma busca linear O(n) para grandes bases de dados.
+
+```
+[inicio=0, fim=31] → meio=15
+  ↳ id[15] > alvo → [inicio=0, fim=14] → meio=7
+       ↳ id[7] == alvo → ENCONTRADO!
+```
+
+### 4. Modularização
+Todo o código está encapsulado em funções (`def`), separando responsabilidades:
+
+| Função                       | Responsabilidade                              |
+|------------------------------|-----------------------------------------------|
+| `carregar_dados()`           | Lê e retorna os dados do arquivo JSON         |
+| `processar_telemetrias()`    | Gerencia a Fila e processa os detritos        |
+| `busca_binaria_recursiva()`  | Busca recursiva por ID na lista ordenada      |
+| `buscar_detrito_interface()` | Interface terminal para o usuário buscar      |
+| `listar_todos_detritos()`    | Exibe todos os detritos em formato de tabela  |
+| `exibir_menu()`              | Exibe o menu principal                        |
+| `main()`                     | Ponto de entrada — orquestra o sistema        |
+
+---
+
+## 🚀 Como Executar
+
+**Pré-requisito:** Python 3.8 ou superior instalado.
+
+```bash
+# Clone o repositório
+git clone https://github.com/Josufaria/Dynamic---GS.git
+
+# Entre na pasta
+cd Dynamic---GS
+
+# Execute o sistema
+python main.py
+```
+
+---
+
+## 📂 Estrutura do Projeto
+
+```
+Dynamic---GS/
+├── main.py        # Código principal do sistema
+├── dados.json     # Base de dados com 32 registros de detritos
+└── README.md      # Documentação do projeto
+```
+
+---
+
+## 🎯 Requisitos Técnicos Atendidos
+
+| Requisito                               | Status |
+|-----------------------------------------|--------|
+| Problema alinhado à Indústria Espacial  | ✅     |
+| Dados carregados de arquivo externo     | ✅     |
+| Mínimo de 30 registros (temos 32)       | ✅     |
+| Estrutura de Fila (Queue) implementada  | ✅     |
+| Busca Binária implementada              | ✅     |
+| Recursividade aplicada                  | ✅     |
+| Código encapsulado em funções (`def`)   | ✅     |
+| Repositório no GitHub com commits       | ✅     |
+
+---
+
+## 🔗 Conexão com ODS da ONU
+
+- **ODS 9** – Indústria, inovação e infraestrutura (tecnologia de monitoramento espacial)
+- **ODS 11** – Cidades e comunidades sustentáveis (proteção de satélites que prestam serviços essenciais)
+- **ODS 13** – Ação contra a mudança do clima (satélites de monitoramento climático dependem de órbita livre de detritos)
