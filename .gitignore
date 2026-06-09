@@ -1,0 +1,11 @@
+# Ambientes virtuais Python
+venv/
+env/
+.env
+__pycache__/
+*.pyc
+*.pyo
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
